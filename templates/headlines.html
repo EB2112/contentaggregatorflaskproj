@@ -1,0 +1,113 @@
+<!doctype html>
+<html>
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <title>News Headlines</title>
+    <style>
+        html{
+            font-family:'Roboto';
+            background-color: #121212;
+            color: white;
+        }
+        .flex-container{
+            display: flex;
+            gap: 20px;
+            background-color: #282828;
+            
+        }
+        .column {
+        flex:1;
+        margin: 10px;
+        padding: 20px;
+        
+        
+        }
+        .column h2 img {
+        display: block;
+        margin: 0 auto;
+        
+        
+        }
+         ul {
+            list-style-type: none;
+            padding-left: 0;
+            
+        }
+        .reddit-container{
+            justify-content: center; 
+            display: grid;
+            grid-template-columns: 400px 400px 400px;
+        }
+        .reddit-card{
+        text-align: center;
+        margin: 10px;
+        padding: 20px;
+        background-color: #282828;
+        border-radius: 5%;
+        border: 1px solid #FF7300; 
+        min-height: 300px;
+        transition: transform .2s;
+        
+        }
+
+        .reddit-card:hover{
+           border: 1px solid white;  
+           transform: scale(1.1);
+        }
+        a{
+            text-align: center;
+            text-decoration: none;
+            color: white;
+        }
+        a:hover{
+           text-decoration: underline; 
+        }
+        img{
+            align-items: center;
+            width: 300px;
+            height: 200px;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body>
+    <h1>News Headlines</h1>
+    <div class="flex-container">
+    {% for source, headlines in headlines.items() %}
+        <div class = "column">
+            {%if source == "CNN": %}
+            <h2><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fthumb%2F6%2F66%2FCNN_International_logo.svg%2F1200px-CNN_International_logo.svg.png&f=1&nofb=1&ipt=6b684fffd842ce4183eacc94e258cb1443c6f8e19adb1f32518d82bf8728e921"></h2>
+            
+            {%elif source == "FOX": %}
+            <h2><img src="https://duckduckgo.com/i/e91708a32f704a96.png"></h2>
+            
+            {%elif source == "MSNBC": %}
+            <h2><img src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fthvnext.bing.com%2Fth%2Fid%2FOIP.ZcCTjT4vOtVSmuHdu1lx8AHaGI%3Fcb%3Ducfimgc2%26pid%3DApi&f=1&ipt=5b6d0651cca6aeee62274f1d26486c1a0875f2d21ad28ce8207d7ac0aac26299&ipo=images"></h2>
+            {% else %}
+           <h2>{{ source }}</h2>
+           {% endif %}
+        <ul>
+            {% for title, link in headlines %}
+                <li><a href ="{{link}}" target = "_blank" >{{ title }}</a></li><br>
+            {% endfor %}
+        </ul>
+        </div>
+    {% endfor %}
+    
+    </div>
+    
+    <h1>Reddit Stuff</h1>
+    <div class = "reddit-container">
+    {% for title, link, img in reddit_headlines %}
+    <a href="{{link}}" target="_blank">
+    <div class="reddit-card">
+        <img src = "{{img}}" width="300" >
+        <p>{{title}}</p>
+    </div>
+    </a>
+        {% endfor %}
+    </div>
+</body>
+</html>
